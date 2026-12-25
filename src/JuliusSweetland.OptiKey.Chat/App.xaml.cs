@@ -42,10 +42,11 @@ namespace JuliusSweetland.OptiKey.Chat
     public partial class App : OptiKeyApp
     {
         private static SplashScreen splashScreen;
+        private readonly string startKeyboardOverride;
 
         #region Main
         [STAThread]
-        public static void Main()
+        public static void Main(string[] args)
         {
             using (_manager = SingleInstanceManager.Initialize(GetSingleInstanceManagerSetup()))
             {
@@ -53,7 +54,7 @@ namespace JuliusSweetland.OptiKey.Chat
                 splashScreen = new SplashScreen("/Resources/Icons/OptikeyChatSplash.png");
                 splashScreen.Show(false);
 
-                var application = new App();
+                var application = new App(args);
                 application.InitializeComponent();
                 application.Run();
             }
@@ -68,8 +69,12 @@ namespace JuliusSweetland.OptiKey.Chat
 
         #region Ctor
 
-        public App()
+        public App(string[] args)
         {
+            // Optional first argument: a dynamic keyboard XML file, or a folder of them, to start with.
+            // It takes precedence over the conversation keyboard which Chat otherwise always opens.
+            startKeyboardOverride = args.Length > 0 ? args[0] : null;
+
             // Setup derived settings class
             Settings.Initialise();
 
@@ -154,7 +159,7 @@ namespace JuliusSweetland.OptiKey.Chat
                     audioService, calibrationService, dictionaryService, keyStateService,
                     suggestionService, capturingStateManager, lastMouseActionStateManager,
                     inputService, keyboardOutputService, mouseOutputService, mainWindowManipulationService,
-                    errorNotifyingServices);
+                    errorNotifyingServices, startKeyboardOverride);
 
                 mainWindow.SetMainViewModel(mainViewModel);
 

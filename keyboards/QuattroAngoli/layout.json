@@ -1,0 +1,41 @@
+{
+  "centreLockOnTimeMs": 800,
+  "home": [
+    {
+      "id": "AH", "label": "A - H",
+      "keys": [
+        { "id": "ABCD", "label": "A B\nC D", "keys": [ "a", "b", "c", "d" ] },
+        { "id": "EFGH", "label": "E F\nG H", "keys": [ "e", "f", "g", "h" ] },
+        "space",
+        "delete"
+      ]
+    },
+    {
+      "id": "IP", "label": "I - P",
+      "keys": [
+        { "id": "IJKL", "label": "I J\nK L", "keys": [ "i", "j", "k", "l" ] },
+        { "id": "MNOP", "label": "M N\nO P", "keys": [ "m", "n", "o", "p" ] },
+        "space",
+        "delete"
+      ]
+    },
+    {
+      "id": "QX", "label": "Q - X",
+      "keys": [
+        { "id": "QRST", "label": "Q R\nS T", "keys": [ "q", "r", "s", "t" ] },
+        { "id": "UVWX", "label": "U V\nW X", "keys": [ "u", "v", "w", "x" ] },
+        "space",
+        "delete"
+      ]
+    },
+    {
+      "id": "Altro", "label": "Y Z\n. , ? à",
+      "keys": [
+        { "id": "YZ", "label": "Y Z\n. ,", "keys": [ "y", "z", ".", "," ] },
+        { "id": "Punt", "label": "? !\n' Invio", "keys": [ "?", "!", "'", "enter" ] },
+        { "id": "Acc1", "label": "à è\né ì", "keys": [ "à", "è", "é", "ì" ] },
+        { "id": "Acc2", "label": "ò ù\nSpazio Canc", "keys": [ "ò", "ù", "space", "delete" ] }
+      ]
+    }
+  ]
+}

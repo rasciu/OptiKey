@@ -422,9 +422,12 @@ namespace JuliusSweetland.OptiKey.UI.ViewModels
                     keyValue.KeyboardFilename, initialKeyStates);
                 Keyboard = newDynKeyboard;
 
-                // Clear the scratchpad when launching a dynamic keyboard.
-                // (scratchpad only supported on single dynamic keyboard currently)
-                keyboardOutputService.ProcessFunctionKey(FunctionKeys.ClearScratchpad);
+                // Clear the scratchpad when launching a dynamic keyboard, unless the destination
+                // asks to keep it (multi-page keyboards which show the text on every page)
+                if (!keyboard.PersistScratchpad)
+                {
+                    keyboardOutputService.ProcessFunctionKey(FunctionKeys.ClearScratchpad);
+                }
             }
         }
 

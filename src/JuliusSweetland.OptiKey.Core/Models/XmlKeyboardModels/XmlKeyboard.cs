@@ -43,6 +43,19 @@ namespace JuliusSweetland.OptiKey.Models
             set { this.ShowOutputPanel = XmlUtils.ConvertToBoolean(value); }
         }
 
+        // When true, opening this keyboard keeps the scratchpad text typed on the previous one.
+        // Default is false: the scratchpad is cleared, as for any existing keyboard file.
+        [XmlIgnore]
+        public bool PersistScratchpad
+        { get; set; }
+
+        [XmlElement("PersistScratchpad")]
+        public string PersistScratchpadBoolAsString
+        {
+            get { return this.PersistScratchpad ? "True" : "False"; }
+            set { this.PersistScratchpad = XmlUtils.ConvertToBoolean(value); }
+        }
+
         public XmlKeyStates InitialKeyStates
         { get; set; }
 

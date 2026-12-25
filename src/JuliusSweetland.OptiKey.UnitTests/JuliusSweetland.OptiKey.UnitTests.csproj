@@ -90,6 +90,7 @@
   </Choose>
   <ItemGroup>
     <Compile Include="Extensions\StringExtensionsTests.cs" />
+    <Compile Include="Models\FourCornersKeyboardTests.cs" />
     <Compile Include="Extensions\PointExtensionsTests.cs" />
     <Compile Include="Extensions\KeyDownStatesExtensionsTests.cs" />
     <Compile Include="Extensions\DoubleExtensionsTests.cs" />
