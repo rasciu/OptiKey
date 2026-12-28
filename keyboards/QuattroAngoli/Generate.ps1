@@ -50,13 +50,16 @@ function New-CornerKey($corner, [string]$label, [string]$commands) {
 function Write-Keyboard([string]$id, $entries, [int]$depth) {
     if ($entries.Count -gt $corners.Count) { throw "Keyboard '$id' has more than $($corners.Count) keys" }
 
+    # A page with only two keys uses opposite (diagonal) corners, so they are as far apart as possible
+    $positions = if ($entries.Count -eq 2) { @($corners[0], $corners[3]) } else { $corners }
+
     $keys = for ($i = 0; $i -lt $entries.Count; $i++) {
         $entry = $entries[$i]
 
         if ($entry -isnot [string]) {
             # A group: open its page, keeping this one in the back stack
             Write-Keyboard $entry.id $entry.keys ($depth + 1)
-            New-CornerKey $corners[$i] $entry.label "<ChangeKeyboard BackReturnsHere=`"true`">$(Get-FileName $entry.id)</ChangeKeyboard>"
+            New-CornerKey $positions[$i] $entry.label "<ChangeKeyboard BackReturnsHere=`"true`">$(Get-FileName $entry.id)</ChangeKeyboard>"
         }
         else {
             if ($specialKeys.ContainsKey($entry)) {
@@ -69,7 +72,7 @@ function Write-Keyboard([string]$id, $entries, [int]$depth) {
             }
             # After typing, go back one page per level so we land on the home page again
             $back = '<Action>BackFromKeyboard</Action>' * $depth
-            New-CornerKey $corners[$i] $label "$command$back"
+            New-CornerKey $positions[$i] $label "$command$back"
         }
     }
 

@@ -12,7 +12,7 @@
   <Content>
     <Scratchpad Row="0" Col="4" Width="8" Height="2" />
     <DynamicKey Row="0" Col="0" Width="3" Height="3"><Label>D</Label><Text>d</Text><Action>BackFromKeyboard</Action><Action>BackFromKeyboard</Action></DynamicKey>
-    <DynamicKey Row="0" Col="13" Width="3" Height="3"><Label>M</Label><Text>m</Text><Action>BackFromKeyboard</Action><Action>BackFromKeyboard</Action></DynamicKey>
+    <DynamicKey Row="7" Col="13" Width="3" Height="3"><Label>M</Label><Text>m</Text><Action>BackFromKeyboard</Action><Action>BackFromKeyboard</Action></DynamicKey>
     <DynamicKey Row="4" Col="6" Width="4" Height="2" LockOnTime="800"><Label>Indietro</Label><Action>BackFromKeyboard</Action></DynamicKey>
     <DynamicKey Row="2" Col="7" Width="2" Height="1" LockOnTime="800"><Label>Spazio</Label><Text>&#32;</Text><Action>BackFromKeyboard</Action><Action>BackFromKeyboard</Action></DynamicKey>
     <DynamicKey Row="7" Col="6" Width="4" Height="2" LockOnTime="800"><Label>Cancella</Label><Action>BackOne</Action></DynamicKey>

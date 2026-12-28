@@ -112,6 +112,21 @@ namespace JuliusSweetland.OptiKey.UnitTests.Models
         }
 
         [Test]
+        public void PagesWithTwoCharactersUseOppositeCorners()
+        {
+            foreach (var page in LoadAll())
+            {
+                var characters = page.Value.Content.Items.OfType<XmlDynamicKey>()
+                    .Where(k => k.Commands.OfType<DynamicText>().Any(t => t.Value != " "))
+                    .ToList();
+                if (characters.Count != 2) continue;
+
+                Assert.That(characters[0].Row, Is.Not.EqualTo(characters[1].Row), page.Key);
+                Assert.That(characters[0].Col, Is.Not.EqualTo(characters[1].Col), page.Key);
+            }
+        }
+
+        [Test]
         public void OnlyStandardLettersDigitsAndSpaceCanBeTyped()
         {
             var texts = LoadAll().Values.SelectMany(Commands).OfType<DynamicText>().Select(t => t.Value);
