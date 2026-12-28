@@ -5,15 +5,17 @@
   <WindowState>Maximised</WindowState>
   <HideFromKeyboardMenu>False</HideFromKeyboardMenu>
   <Grid>
-    <Rows>5</Rows>
-    <Cols>8</Cols>
+    <Rows>10</Rows>
+    <Cols>16</Cols>
   </Grid>
   <Content>
-    <Scratchpad Row="0" Col="2" Width="4" Height="1" />
-    <DynamicKey Row="0" Col="0" Width="2" Height="2"><Label>A - H</Label><ChangeKeyboard BackReturnsHere="true">QA-AH.xml</ChangeKeyboard></DynamicKey>
-    <DynamicKey Row="0" Col="6" Width="2" Height="2"><Label>I - P</Label><ChangeKeyboard BackReturnsHere="true">QA-IP.xml</ChangeKeyboard></DynamicKey>
-    <DynamicKey Row="3" Col="0" Width="2" Height="2"><Label>Q - X</Label><ChangeKeyboard BackReturnsHere="true">QA-QX.xml</ChangeKeyboard></DynamicKey>
-    <DynamicKey Row="3" Col="6" Width="2" Height="2"><Label>Y Z\n. , ? à</Label><ChangeKeyboard BackReturnsHere="true">QA-Altro.xml</ChangeKeyboard></DynamicKey>
-    <DynamicKey Row="2" Col="3" Width="2" Height="1" LockOnTime="800"><Label>Parla</Label><Action>Speak</Action></DynamicKey>
+    <Scratchpad Row="0" Col="4" Width="8" Height="2" />
+    <DynamicKey Row="0" Col="0" Width="3" Height="3"><Label>A E\nI O</Label><ChangeKeyboard BackReturnsHere="true">QA-AEIO.xml</ChangeKeyboard></DynamicKey>
+    <DynamicKey Row="0" Col="13" Width="3" Height="3"><Label>L N R S\nT C D M</Label><ChangeKeyboard BackReturnsHere="true">QA-Freq.xml</ChangeKeyboard></DynamicKey>
+    <DynamicKey Row="7" Col="0" Width="3" Height="3"><Label>P V B F\nG H Q U Z</Label><ChangeKeyboard BackReturnsHere="true">QA-Rare.xml</ChangeKeyboard></DynamicKey>
+    <DynamicKey Row="7" Col="13" Width="3" Height="3"><Label>0 - 9</Label><ChangeKeyboard BackReturnsHere="true">QA-Num.xml</ChangeKeyboard></DynamicKey>
+    <DynamicKey Row="4" Col="6" Width="4" Height="2" LockOnTime="800"><Label>Parla</Label><Action>Speak</Action></DynamicKey>
+    <DynamicKey Row="2" Col="7" Width="2" Height="1" LockOnTime="800"><Label>Spazio</Label><Text>&#32;</Text></DynamicKey>
+    <DynamicKey Row="7" Col="6" Width="4" Height="2" LockOnTime="800"><Label>Cancella</Label><Action>BackOne</Action></DynamicKey>
   </Content>
 </Keyboard>

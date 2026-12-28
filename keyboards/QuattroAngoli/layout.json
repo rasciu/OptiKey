@@ -1,40 +1,35 @@
 {
   "centreLockOnTimeMs": 800,
+  "cornerKeySize": 3,
+  "spaceKeyWidth": 2,
+  "spaceKeyHeight": 1,
   "home": [
+    { "id": "AEIO", "label": "A E\nI O", "keys": [ "a", "e", "i", "o" ] },
     {
-      "id": "AH", "label": "A - H",
+      "id": "Freq", "label": "L N R S\nT C D M",
       "keys": [
-        { "id": "ABCD", "label": "A B\nC D", "keys": [ "a", "b", "c", "d" ] },
-        { "id": "EFGH", "label": "E F\nG H", "keys": [ "e", "f", "g", "h" ] },
-        "space",
-        "delete"
+        { "id": "LN", "label": "L N", "keys": [ "l", "n" ] },
+        { "id": "RS", "label": "R S", "keys": [ "r", "s" ] },
+        { "id": "TC", "label": "T C", "keys": [ "t", "c" ] },
+        { "id": "DM", "label": "D M", "keys": [ "d", "m" ] }
       ]
     },
     {
-      "id": "IP", "label": "I - P",
+      "id": "Rare", "label": "P V B F\nG H Q U Z",
       "keys": [
-        { "id": "IJKL", "label": "I J\nK L", "keys": [ "i", "j", "k", "l" ] },
-        { "id": "MNOP", "label": "M N\nO P", "keys": [ "m", "n", "o", "p" ] },
-        "space",
-        "delete"
+        { "id": "PV", "label": "P V", "keys": [ "p", "v" ] },
+        { "id": "BF", "label": "B F", "keys": [ "b", "f" ] },
+        { "id": "GH", "label": "G H", "keys": [ "g", "h" ] },
+        { "id": "QUZ", "label": "Q U\nZ", "keys": [ "q", "u", "z" ] }
       ]
     },
     {
-      "id": "QX", "label": "Q - X",
+      "id": "Num", "label": "0 - 9",
       "keys": [
-        { "id": "QRST", "label": "Q R\nS T", "keys": [ "q", "r", "s", "t" ] },
-        { "id": "UVWX", "label": "U V\nW X", "keys": [ "u", "v", "w", "x" ] },
-        "space",
-        "delete"
-      ]
-    },
-    {
-      "id": "Altro", "label": "Y Z\n. , ? à",
-      "keys": [
-        { "id": "YZ", "label": "Y Z\n. ,", "keys": [ "y", "z", ".", "," ] },
-        { "id": "Punt", "label": "? !\n' Invio", "keys": [ "?", "!", "'", "enter" ] },
-        { "id": "Acc1", "label": "à è\né ì", "keys": [ "à", "è", "é", "ì" ] },
-        { "id": "Acc2", "label": "ò ù\nSpazio Canc", "keys": [ "ò", "ù", "space", "delete" ] }
+        { "id": "N123", "label": "1 2\n3", "keys": [ "1", "2", "3" ] },
+        { "id": "N456", "label": "4 5\n6", "keys": [ "4", "5", "6" ] },
+        { "id": "N78", "label": "7 8", "keys": [ "7", "8" ] },
+        { "id": "N90", "label": "9 0", "keys": [ "9", "0" ] }
       ]
     }
   ]

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Xml.Serialization;
 using JuliusSweetland.OptiKey.Models;
 using NUnit.Framework;
@@ -60,15 +61,75 @@ namespace JuliusSweetland.OptiKey.UnitTests.Models
                 .Select(t => t.Value)
                 .Where(v => v.Length == 1 && v[0] >= 'a' && v[0] <= 'z');
 
-            Assert.That(letters, Is.EquivalentTo("abcdefghijklmnopqrstuvwxyz".Select(c => c.ToString())));
+            Assert.That(letters, Is.EquivalentTo("abcdefghilmnopqrstuvz".Select(c => c.ToString())));
         }
 
         [Test]
-        public void HomePageCanSpeakButNotLeaveTheKeyboard()
+        public void HomePageCanSpeakAndDeleteButNotLeaveTheKeyboard()
         {
             var actions = Commands(LoadAll()[HomeFile]).OfType<DynamicAction>().Select(a => a.Value);
 
-            Assert.That(actions, Is.EquivalentTo(new[] { "Speak" }));
+            Assert.That(actions, Is.EquivalentTo(new[] { "Speak", "BackOne" }));
+        }
+
+        [Test]
+        public void EveryPageHasOneDeleteKeyAtTheBottomCentre()
+        {
+            foreach (var page in LoadAll())
+            {
+                var delete = page.Value.Content.Items.OfType<XmlDynamicKey>()
+                    .Single(k => k.Commands.OfType<DynamicAction>().Any(a => a.Value == "BackOne"));
+
+                Assert.That(new[] { delete.Row, delete.Col, delete.Width, delete.Height },
+                    Is.EqualTo(new[] { 7, 6, 4, 2 }), page.Key);
+                // Deleting must not also change page
+                Assert.That(delete.Commands.Count, Is.EqualTo(1), page.Key);
+            }
+        }
+
+        [Test]
+        public void EveryDigitCanBeTypedExactlyOnce()
+        {
+            var digits = LoadAll().Values.SelectMany(Commands).OfType<DynamicText>()
+                .Select(t => t.Value)
+                .Where(v => v.Length == 1 && char.IsDigit(v[0]));
+
+            Assert.That(digits, Is.EquivalentTo("0123456789".Select(c => c.ToString())));
+        }
+
+        [Test]
+        public void GroupPagesHaveAGroupInEveryCornerAndNoSingleCharacters()
+        {
+            foreach (var page in LoadAll())
+            {
+                var commands = Commands(page.Value).ToList();
+                var links = commands.OfType<DynamicLink>().Count();
+                if (links == 0) continue; // last level: single characters, corners may be empty
+
+                Assert.That(links, Is.EqualTo(4), page.Key);
+                Assert.That(commands.OfType<DynamicText>().Select(t => t.Value), Is.All.EqualTo(" "), page.Key);
+            }
+        }
+
+        [Test]
+        public void OnlyStandardLettersDigitsAndSpaceCanBeTyped()
+        {
+            var texts = LoadAll().Values.SelectMany(Commands).OfType<DynamicText>().Select(t => t.Value);
+
+            Assert.That(texts, Is.All.Matches<string>(v => Regex.IsMatch(v, "^[a-z0-9 ]$")));
+        }
+
+        [Test]
+        public void EveryPageHasOneSpaceKeyAboveTheCentre()
+        {
+            foreach (var page in LoadAll())
+            {
+                var space = page.Value.Content.Items.OfType<XmlDynamicKey>()
+                    .Single(k => k.Commands.OfType<DynamicText>().Any(t => t.Value == " "));
+
+                Assert.That(new[] { space.Row, space.Col, space.Width, space.Height },
+                    Is.EqualTo(new[] { 2, 7, 2, 1 }), page.Key);
+            }
         }
 
         [Test]

@@ -4,11 +4,26 @@ $ErrorActionPreference = 'Stop'
 
 $layout = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'layout.json') | ConvertFrom-Json
 
-# Grid is 8 x 5: corner keys are 2 x 2, the scratchpad sits between the top corners,
-# one key (back or speak) is in the middle and every other cell is left empty (a place to rest the eyes)
+# Grid is 16 x 10. Corner keys are squares of "cornerKeySize" cells (layout.json), the scratchpad sits
+# at the top and the central column of every page holds space, back (or speak on the home page) and
+# delete. Every other cell is left empty (a place to rest the eyes)
+$rows = 10
+$cols = 16
+$size = $layout.cornerKeySize
+# Above 4 the corner keys would overlap the central column
+if ($size -lt 1 -or $size -gt 4) { throw "cornerKeySize must be between 1 and 4" }
+
+# "Space" is centred, so its width must be even; the central column is 4 cells wide
+$spaceWidth = $layout.spaceKeyWidth
+if ($spaceWidth -notin 2, 4) { throw "spaceKeyWidth must be 2 or 4" }
+$spaceCol = ($cols - $spaceWidth) / 2
+# It starts below the scratchpad and must leave the central key free
+$spaceHeight = $layout.spaceKeyHeight
+if ($spaceHeight -notin 1, 2) { throw "spaceKeyHeight must be 1 or 2" }
+
 $corners = @(
-    @{ Row = 0; Col = 0 }, @{ Row = 0; Col = 6 },
-    @{ Row = 3; Col = 0 }, @{ Row = 3; Col = 6 }
+    @{ Row = 0; Col = 0 }, @{ Row = 0; Col = $cols - $size },
+    @{ Row = $rows - $size; Col = 0 }, @{ Row = $rows - $size; Col = $cols - $size }
 )
 
 # Keys which are not a plain character
@@ -26,7 +41,7 @@ function ConvertTo-XmlValue([string]$value) {
 function Get-FileName([string]$id) { "QA-$id.xml" }
 
 function New-CornerKey($corner, [string]$label, [string]$commands) {
-    "    <DynamicKey Row=`"$($corner.Row)`" Col=`"$($corner.Col)`" Width=`"2`" Height=`"2`">" +
+    "    <DynamicKey Row=`"$($corner.Row)`" Col=`"$($corner.Col)`" Width=`"$size`" Height=`"$size`">" +
     "<Label>$(ConvertTo-XmlValue $label)</Label>$commands</DynamicKey>"
 }
 
@@ -65,7 +80,17 @@ function Write-Keyboard([string]$id, $entries, [int]$depth) {
     # leave this keyboard, too easy to hit by mistake). Both get the longer lock-on time.
     $centre = if ($depth -gt 0) { @{ Label = 'Indietro'; Action = 'BackFromKeyboard' } }
               else { @{ Label = 'Parla'; Action = 'Speak' } }
-    $keys = @($keys) + "    <DynamicKey Row=`"2`" Col=`"3`" Width=`"2`" Height=`"1`" LockOnTime=`"$($layout.centreLockOnTimeMs)`"><Label>$($centre.Label)</Label><Action>$($centre.Action)</Action></DynamicKey>"
+    $keys = @($keys) + "    <DynamicKey Row=`"4`" Col=`"6`" Width=`"4`" Height=`"2`" LockOnTime=`"$($layout.centreLockOnTimeMs)`"><Label>$($centre.Label)</Label><Action>$($centre.Action)</Action></DynamicKey>"
+
+    # "Space" is in the same place on every page, above the central key. It goes back to the home page,
+    # ready for the next word. It is kept apart from "delete" to avoid confusing the two
+    $space = $specialKeys.space
+    $keys += "    <DynamicKey Row=`"2`" Col=`"$spaceCol`" Width=`"$spaceWidth`" Height=`"$spaceHeight`" LockOnTime=`"$($layout.centreLockOnTimeMs)`"><Label>$($space.Label)</Label>$($space.Command)$('<Action>BackFromKeyboard</Action>' * $depth)</DynamicKey>"
+
+    # "Delete" is in the same place on every page, between the bottom corners, and stays on the page.
+    # Same longer lock-on time as the central key, to avoid deleting by mistake
+    $delete = $specialKeys.delete
+    $keys += "    <DynamicKey Row=`"7`" Col=`"6`" Width=`"4`" Height=`"2`" LockOnTime=`"$($layout.centreLockOnTimeMs)`"><Label>$($delete.Label)</Label>$($delete.Command)</DynamicKey>"
 
     $xml = @"
 <?xml version="1.0" encoding="utf-8"?>
@@ -75,11 +100,11 @@ function Write-Keyboard([string]$id, $entries, [int]$depth) {
   <WindowState>Maximised</WindowState>
   <HideFromKeyboardMenu>$(if ($depth -gt 0) { 'True' } else { 'False' })</HideFromKeyboardMenu>$persist
   <Grid>
-    <Rows>5</Rows>
-    <Cols>8</Cols>
+    <Rows>$rows</Rows>
+    <Cols>$cols</Cols>
   </Grid>
   <Content>
-    <Scratchpad Row="0" Col="2" Width="4" Height="1" />
+    <Scratchpad Row="0" Col="4" Width="8" Height="2" />
 $($keys -join "`n")
   </Content>
 </Keyboard>
