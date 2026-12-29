@@ -1,0 +1,19 @@
+OPTIKEY CHAT - INSTALLAZIONE
+
+1. Copia lo zip sul PC, poi tasto destro > "Estrai tutto".
+2. Nella cartella estratta fai doppio clic su Installa.cmd.
+   Se Windows mostra "PC protetto": "Ulteriori informazioni" > "Esegui comunque".
+   Puo' chiedere la conferma di amministratore per Visual C++ 2012.
+3. Avvia "OptiKey Chat - Quattro Angoli" dal desktop.
+
+AL PRIMO AVVIO
+- Nel pannello di gestione (Alt + M) scegli lingua italiana, sorgente di
+  puntamento (mouse o eye tracker) e tempi di fissazione.
+- Con un eye tracker Tobii installa prima il software Tobii e calibra.
+
+DISINSTALLAZIONE
+Doppio clic su Disinstalla.cmd.
+
+LICENZA
+OptiKey e' distribuito con licenza GPLv3 (app\LICENSE.txt).
+Sorgenti originali: https://github.com/OptiKey/OptiKey
